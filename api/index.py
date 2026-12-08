@@ -44,3 +44,48 @@ def _load_index_html() -> str:
 @app.get("/", response_class=HTMLResponse)
 def index() -> HTMLResponse:
     return HTMLResponse(_load_index_html())
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/api/status")
+def status() -> dict[str, Any]:
+    import os
+    from src.config import load_settings
+
+    settings = load_settings()
+    return {
+        "status": "ok",
+        "groq_api_key_set": bool((os.environ.get("GROQ_API_KEY") or settings.groq_api_key or "").strip()),
+        "groq_model": (os.environ.get("GROQ_MODEL") or settings.groq_model or "").strip(),
+        "chunks_exists": settings.chunks_path.exists(),
+        "vercel": bool(os.environ.get("VERCEL")),
+    }
+
+
+@app.post("/api/ask")
+def ask(req: AskRequest) -> JSONResponse:
+    question = (req.question or "").strip()
+    if not question:
+        return JSONResponse({"question": "", "answer": "Enter a question first.", "source_url": "", "error": True})
+    try:
+        result: dict[str, Any] = answer(question)
+    except Exception as exc:
+        result = {
+            "question": question,
+            "answer": f"Something went wrong while answering: {exc}",
+            "source_url": "",
+            "error": True,
+        }
+    return JSONResponse(
+        {
+            "question": result.get("question", question),
+            "answer": result.get("answer", ""),
+            "source_url": result.get("source_url", ""),
+            "blocked": bool(result.get("blocked", False)),
+            "error": bool(result.get("error", False)),
+        }
+    )
