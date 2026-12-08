@@ -1,0 +1,18 @@
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+chroma_path: data/chroma
+collection_name: mf_faq
+top_k: 4
+sources_path: data/sources.csv
+llm_provider: groq
+raw_dir: data/raw
+documents_path: data/documents/documents.jsonl
+chunks_path: data/chunks/chunks.jsonl
+manifest_path: data/embeddings/manifest.json
+vectors_path: data/embeddings/vectors.npy
+load_log_path: data/load_log.json
+corpus_meta_path: data/corpus_meta.json
+traces_dir: data/traces
+section_chunk_chars: 500
+section_overlap_chars: 80
+# Official education page. Must also be a row in data/sources.csv.
+refusal_url: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=IntroductionMutualFunds
