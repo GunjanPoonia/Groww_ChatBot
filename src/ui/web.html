@@ -282,12 +282,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question: query })
           });
-          const data = await resp.json();
+          let data = null;
+          try { data = await resp.json(); } catch (_) { data = null; }
+          if (!resp.ok) {
+            const msg = (data && (data.answer || data.detail || data.error)) ? String(data.answer || data.detail || data.error) : ("Request failed (" + resp.status + ").");
+            answerTitle.textContent = "Could not get an answer";
+            answerBody.textContent = msg;
+            answerSource.removeAttribute("href");
+            answerSource.classList.add("hidden");
+            answerUpdated.textContent = "";
+            setView("answer");
+            return;
+          }
           const answer = (data && data.answer) ? String(data.answer) : "No answer.";
           const source = (data && data.source_url) ? String(data.source_url) : "";
           const parts = splitUpdated(answer);
 
-          answerTitle.textContent = "Official public extract";
+          answerTitle.textContent = (data && data.error) ? "Could not get an answer" : "Official public extract";
           answerBody.textContent = parts.body || answer;
           if (source) {
             answerSource.href = source;
