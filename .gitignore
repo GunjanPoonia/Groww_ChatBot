@@ -4,13 +4,15 @@ __pycache__/
 .streamlit/
 data/raw/
 data/documents/
-data/chunks/
 data/embeddings/
 data/traces/
 data/load_log.json
-# keep prebuilt index + corpus metadata for deployment
+# keep prebuilt data for Vercel deployment (no heavy embedding deps at runtime)
 !data/chroma/
 !data/chroma/**
 !data/corpus_meta.json
+!data/chunks/
+!data/chunks/chunks.jsonl
 
 OpenCode.lnk
+.vercel/

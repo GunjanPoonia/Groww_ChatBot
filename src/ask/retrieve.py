@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import uuid
 from datetime import datetime, timezone
@@ -56,7 +57,90 @@ def _lexical_score(question: str, hit: dict[str, Any]) -> int:
         [str(hit.get("text") or ""), str(hit.get("source_url") or ""), str(hit.get("title") or "")]
     ).lower()
     h_tokens = set(_TOKEN_RE.findall(hay))
-    return sum(1 for t in q_tokens if t in h_tokens)
+    score = sum(1 for t in q_tokens if t in h_tokens)
+    # small boost for contiguous phrase/name matches
+    ql = question.lower()
+    for phrase in ["expense ratio", "exit load", "minimum sip", "minimum lump", "riskometer", "benchmark", "lock-in", "capital gain", "statement", "download"]:
+        if phrase in ql and phrase in hay:
+            score += 2
+    return score
+
+
+def _load_chunks_for_search(chunks_path) -> list[dict[str, Any]]:
+    chunks: list[dict[str, Any]] = []
+    try:
+        with open(chunks_path, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(obj, dict):
+                    chunks.append(obj)
+    except OSError:
+        return []
+    return chunks
+
+
+def _local_retrieve(question: str, settings) -> dict[str, Any]:
+    """Lightweight lexical retrieval over bundled chunks.jsonl (Vercel-friendly)."""
+    chunks = _load_chunks_for_search(settings.chunks_path)
+    if not chunks:
+        raise RetrievalError("No index. Run python -m src.ingest all.")
+
+    scored: list[dict[str, Any]] = []
+    for chunk in chunks:
+        hit = {
+            "chunk_id": str(chunk.get("chunk_id") or ""),
+            "text": str(chunk.get("text") or ""),
+            "source_url": str(chunk.get("source_url") or ""),
+            "title": str(chunk.get("title") or ""),
+            "amc": str(chunk.get("amc") or ""),
+            "kind": str(chunk.get("kind") or ""),
+            "distance": None,
+        }
+        score = _lexical_score(question, hit)
+        if score > 0:
+            hit["_lex"] = score
+            scored.append(hit)
+
+    scored.sort(key=lambda h: (-h.get("_lex", 0), 0 if h.get("kind") == "fact" else 1, h.get("chunk_id", "")))
+    n_results = max(1, int(settings.top_k))
+    hits: list[dict[str, Any]] = []
+    for hit in scored[:n_results]:
+        hit.pop("_lex", None)
+        hit["score"] = None
+        hits.append(hit)
+
+    # If nothing matched lexically, return top-k fact chunks as a safe fallback.
+    if not hits:
+        for chunk in chunks:
+            if chunk.get("kind") != "fact":
+                continue
+            hits.append({
+                "chunk_id": str(chunk.get("chunk_id") or ""),
+                "text": str(chunk.get("text") or ""),
+                "source_url": str(chunk.get("source_url") or ""),
+                "title": str(chunk.get("title") or ""),
+                "amc": str(chunk.get("amc") or ""),
+                "kind": str(chunk.get("kind") or ""),
+                "distance": None,
+                "score": None,
+            })
+            if len(hits) >= n_results:
+                break
+
+    return {
+        "question": question,
+        "blocked": False,
+        "trace_id": None,
+        "trace_path": None,
+        "model_id": "lexical-local",
+        "hits": hits,
+    }
 
 
 def retrieve(question: str) -> dict[str, Any]:
@@ -79,9 +163,18 @@ def retrieve(question: str) -> dict[str, Any]:
             "hits": [],
         }
 
+    # Vercel/serverless-friendly path: use bundled chunks.jsonl lexical retrieval.
+    # (Avoids torch/sentence-transformers and keeps cold start small.)
+    if os.environ.get("VERCEL") or os.environ.get("USE_LOCAL_RETRIEVAL") == "1":
+        return _local_retrieve(question, settings)
+
     import chromadb
+    from src.ingest.embed import embed_texts
 
     if not settings.chroma_path.exists():
+        # Fallback to local lexical retrieval if chunks are present.
+        if settings.chunks_path.exists():
+            return _local_retrieve(question, settings)
         raise RetrievalError("No index. Run python -m src.ingest all.")
 
     client = chromadb.PersistentClient(path=str(settings.chroma_path))
@@ -97,6 +190,8 @@ def retrieve(question: str) -> dict[str, Any]:
         except Exception:
             existing = set()
         if settings.collection_name not in existing:
+            if settings.chunks_path.exists():
+                return _local_retrieve(question, settings)
             raise RetrievalError("No index. Run python -m src.ingest all.")
         raise
 
@@ -113,8 +208,11 @@ def retrieve(question: str) -> dict[str, Any]:
         count = None
     if count is not None and count > 0:
         n_results = min(n_results, count)
+    fetch_n = max(n_results, min(20, n_results * 4))
+    if count is not None and count > 0:
+        fetch_n = min(fetch_n, count)
 
-    result = _safe_query_collection(collection, query_embedding=query_embedding, n_results=n_results)
+    result = _safe_query_collection(collection, query_embedding=query_embedding, n_results=fetch_n)
 
     ids = (result.get("ids") or [[]])[0] or []
     documents = (result.get("documents") or [[]])[0] or []
@@ -152,18 +250,24 @@ def retrieve(question: str) -> dict[str, Any]:
         hit.pop("_lex", None)
     hits = hits[:n_results]
 
-    trace_path, trace_id = _trace_path(settings)
-    trace = {
-        "id": trace_id,
-        "created_at": _now_utc(),
-        "question": question,
-        "model_id": settings.embedding_model,
-        "collection": settings.collection_name,
-        "top_k": n_results,
-        "hits": hits,
-    }
-    with open(trace_path, "w", encoding="utf-8") as handle:
-        json.dump(trace, handle, ensure_ascii=False, indent=2)
+    trace_path = None
+    trace_id = None
+    try:
+        trace_path, trace_id = _trace_path(settings)
+        trace = {
+            "id": trace_id,
+            "created_at": _now_utc(),
+            "question": question,
+            "model_id": settings.embedding_model,
+            "collection": settings.collection_name,
+            "top_k": n_results,
+            "hits": hits,
+        }
+        with open(trace_path, "w", encoding="utf-8") as handle:
+            json.dump(trace, handle, ensure_ascii=False, indent=2)
+    except OSError:
+        # Read-only FS (e.g. Vercel) - tracing is best-effort.
+        trace_path = None
 
     return {
         "question": question,

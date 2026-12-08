@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
 from src.config import load_settings
 
 _MODEL_CACHE: dict[str, Any] = {}
@@ -108,6 +106,8 @@ def embed_chunks() -> int:
 
 
 def index_chunks() -> int:
+    import numpy as np
+
     settings = load_settings()
     chunks_path = settings.chunks_path
     vectors_path = settings.vectors_path
