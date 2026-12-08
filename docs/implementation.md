@@ -151,20 +151,31 @@ After the model replies, keep a single URL that was in the hits (or the configur
 
 ## 8. UI
 
-`streamlit run src/ui/app.py`
+**Design source of truth:** Stitch project https://stitch.google.com/projects/5331069858171739031 (use this for UI layout/visual direction). The implemented UI must follow this design and the Groww-only color palette below.
 
-The page shows:
+### Color palette (Groww only)
+- Primary green: `#00D09C` (primary actions, links, highlights, active states)
+- Hover/pressed green: `#00B386`
+- Soft green tint (selected/highlight background): `#E5FAF5`
+- Primary text: `#44475B`
+- Secondary/muted text: `#7C7E8C`
+- Page/card background: `#FFFFFF` (light surface: `#F6F7F9`)
+- Borders/dividers: `#EBEDF0`
 
+### UI behavior (must keep)
 - Welcome line: `Look up a scheme fact from official public pages.`
 - Caption: `Facts-only. No investment advice.`
-- Three example questions that fill the input:
+- Three example questions that fill/run the query:
   - What is the expense ratio of HDFC Equity Fund Direct Growth?
   - What is the exit load of SBI Large Cap Direct Plan Growth?
   - How do I download a capital-gains statement?
-- An input and an Ask button.
-- The answer and one `Source` link.
+- An input and an Ask action.
+- The answer and one `Source` link (only allow-listed/returned source URL).
+- Footer disclaimer: `Answers are short extracts from official public pages with one source link. This assistant does not recommend buying, selling, or holding any scheme.`
 
-The page calls `answer()` only. It does not show chunks or scores. Those stay in `data/traces/`.
+### Entrypoints
+- Local demo: `streamlit run src/ui/app.py` (calls `answer()` only; does not show chunks/scores; traces stay in `data/traces/`).
+- Vercel deployment: `api/index.py` (FastAPI) serves the web UI at `/` and `POST /api/ask` backed by the same `answer()` logic and guardrails.
 
 ---
 
