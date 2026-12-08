@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutual Fund FAQ Assistant — Groww MF FAQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'groww-green': '#00D09C',
+        'groww-green-dark': '#00B386',
+        'groww-green-tint': '#E5FAF5',
+        'groww-green-99': '#F4FFF7',
+        'surface': '#FFFFFF',
+        'on-surface': '#44475B',
+        'surface-subtle': '#F6F7F9',
+        'text-muted': '#6F707D',
+        'outline': '#EBEDF0',
+        'white': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Header -->
+    <header class="border-b border-outline bg-surface">
+      <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green rounded-sm">
+          <span class="w-8 h-8 rounded bg-groww-green-tint border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="#00D09C" stroke-width="2.2"></circle>
+              <path d="M8 14.5L11 11.5L13.5 13.5L16.5 9.5" stroke="#00B386" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tracking-tight">Groww MF FAQ</span>
+        </a>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-subtle border border-outline px-gutter-md py-gutter-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-groww-green shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Facts-only • No investment advice</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin sm:px-gutter-xl py-section-sm sm:py-section-lg flex flex-col gap-section-sm">
+
+      <!-- 2. Hero Section -->
+      <section aria-labelledby="hero-title" class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <h1 id="hero-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">Mutual Fund FAQ Assistant</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-text-muted text-pretty max-w-prose">Look up scheme facts from official public pages.</p>
+      </section>
+
+      <!-- 3. Try an example -->
+      <section aria-labelledby="examples-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="examples-heading" data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Try an example</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-example-question="What is the expense ratio of HDFC Equity Fund Direct Growth?" class="example-card h-full text-left bg-surface border border-outline hover:border-groww-green hover:bg-groww-green-tint rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              What is the expense ratio of HDFC Equity Fund Direct Growth?
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs text-text-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Ask this</span>
+              <span class="material-symbols-outlined text-[15px] text-groww-green" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-example-question="What is the exit load of SBI Large Cap Direct Plan Growth?" class="example-card h-full text-left bg-surface border border-outline hover:border-groww-green hover:bg-groww-green-tint rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              What is the exit load of SBI Large Cap Direct Plan Growth?
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs text-text-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Ask this</span>
+              <span class="material-symbols-outlined text-[15px] text-groww-green" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-example-question="How do I download a capital-gains statement?" class="example-card h-full text-left bg-surface border border-outline hover:border-groww-green hover:bg-groww-green-tint rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              How do I download a capital-gains statement?
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs text-text-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Ask this</span>
+              <span class="material-symbols-outlined text-[15px] text-groww-green" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Ask Input Area -->
+      <section aria-label="Ask a mutual fund question">
+        <form id="faq-form" class="bg-surface border border-outline rounded-md p-gutter-sm sm:p-gutter-md shadow-[0_2px_12px_rgba(68,71,91,0.05)] flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex-1 flex items-center">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Ask about mutual fund scheme facts</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-text-muted absolute left-gutter-md pointer-events-none">search</span>
+            <input id="faq-input" type="text" autocomplete="off" placeholder="Ask about expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark, or statements" class="w-full rounded bg-surface border-0 pl-10 pr-9 py-gutter-md font-body text-body-md text-on-surface placeholder:text-text-muted focus:ring-2 focus:ring-groww-green focus:outline-none">
+            <button id="clear-btn" type="button" aria-label="Clear question" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="hidden absolute right-gutter-sm w-7 h-7 rounded-full items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="ask-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded bg-groww-green hover:bg-groww-green-dark active:bg-groww-green-dark text-white px-gutter-xl py-gutter-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green focus-visible:ring-offset-2 shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 5. Answer Card (Empty / Initial, Loading, and Populated Answer States) -->
+      <section aria-live="polite" aria-label="Answer area">
+
+        <!-- Empty / Initial State -->
+        <article id="state-empty" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-subtle border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-groww-green" aria-hidden="true">menu_book</span>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ready for your question</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-muted text-pretty max-w-prose">
+            Select an example above or type a scheme question to view verified facts, a direct source link, and the latest update date.
+          </p>
+        </article>
+
+        <!-- Loading State -->
+        <article id="state-loading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hidden bg-surface border border-outline rounded-md p-gutter-xl shadow-[0_2px_12px_rgba(68,71,91,0.05)] flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-groww-green animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Checking official public sources…</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm animate-pulse" aria-hidden="true">
+            <div class="h-4 bg-surface-subtle rounded-sm w-3/4"></div>
+            <div class="h-4 bg-surface-subtle rounded-sm w-full"></div>
+            <div class="h-4 bg-surface-subtle rounded-sm w-5/6"></div>
+          </div>
+          <div class="pt-gutter-md border-t border-outline flex items-center justify-between animate-pulse" aria-hidden="true">
+            <div class="h-3.5 bg-groww-green-tint rounded-sm w-20"></div>
+            <div class="h-3.5 bg-surface-subtle rounded-sm w-44"></div>
+          </div>
+        </article>
+
+        <!-- Populated Answer Card -->
+        <article id="state-answer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hidden bg-surface border border-outline rounded-md p-gutter-xl shadow-[0_2px_12px_rgba(68,71,91,0.05)] flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Official public extract</span>
+            <h3 id="answer-title" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface"></h3>
+          </header>
+
+          <div>
+            <p id="answer-body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty tabular-nums"></p>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+            <a id="answer-source" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-groww-green hover:text-groww-green-dark font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green rounded-sm">
+              <span data-design-text-token="label-md">Source</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+
+            <span id="answer-updated" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums"></span>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- 6. Footer Note -->
+    <footer class="border-t border-outline bg-surface">
+      <div class="max-w-3xl mx-auto px-page-margin sm:px-gutter-xl py-gutter-xl">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted text-pretty">
+          Answers are short extracts from official public pages with one source link. This assistant does not recommend buying, selling, or holding any scheme.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const FAQ_DATA = {
+        "What is the expense ratio of HDFC Equity Fund Direct Growth?": {
+          title: "HDFC Flexi Cap Fund (formerly HDFC Equity Fund) — Direct Plan Growth",
+          body: "The Total Expense Ratio (TER) for the Direct Plan – Growth option is 0.74% per annum, inclusive of GST on management fees, as disclosed in the latest monthly scheme factsheet.",
+          sourceUrl: "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+          updated: "Last updated from sources: Dec 08, 2026"
+        },
+        "What is the exit load of SBI Large Cap Direct Plan Growth?": {
+          title: "SBI Large Cap Fund (formerly SBI Bluechip Fund) — Direct Plan Growth",
+          body: "Exit load is 1% if redeemed or switched out on or before 1 year from the date of allotment. No exit load applies for redemptions after 1 year from the date of allotment.",
+          sourceUrl: "https://groww.in/mutual-funds/sbi-bluechip-fund-direct-growth",
+          updated: "Last updated from sources: Dec 08, 2026"
+        },
+        "How do I download a capital-gains statement?": {
+          title: "Downloading a Mutual Fund Capital-Gains Statement",
+          body: "You can download a consolidated capital-gains statement by going to Reports in your Groww account, selecting Mutual Funds – Capital Gains, choosing the financial year, and exporting the PDF or Excel report. Alternatively, CAMS and KFintech portals issue consolidated CAS/capital-gains statements via registered email.",
+          sourceUrl: "https://groww.in/help/mutual-funds",
+          updated: "Last updated from sources: Dec 08, 2026"
+        }
+      };
+
+      const form = document.getElementById("faq-form");
+      const input = document.getElementById("faq-input");
+      const clearBtn = document.getElementById("clear-btn");
+      const exampleCards = document.querySelectorAll(".example-card");
+
+      const stateEmpty = document.getElementById("state-empty");
+      const stateLoading = document.getElementById("state-loading");
+      const stateAnswer = document.getElementById("state-answer");
+
+      const answerTitle = document.getElementById("answer-title");
+      const answerBody = document.getElementById("answer-body");
+      const answerSource = document.getElementById("answer-source");
+      const answerUpdated = document.getElementById("answer-updated");
+
+      let loadingTimer = null;
+
+      function setView(view) {
+        stateEmpty.classList.toggle("hidden", view !== "empty");
+        stateLoading.classList.toggle("hidden", view !== "loading");
+        stateLoading.classList.toggle("flex", view === "loading");
+        stateAnswer.classList.toggle("hidden", view !== "answer");
+        stateAnswer.classList.toggle("flex", view === "answer");
+      }
+
+      function updateClearButton() {
+        const hasValue = input.value.trim().length > 0;
+        clearBtn.classList.toggle("hidden", !hasValue);
+        clearBtn.classList.toggle("inline-flex", hasValue);
+      }
+
+      function runQuery(rawQuery) {
+        const query = rawQuery.trim();
+        if (!query) {
+          setView("empty");
+          return;
+        }
+
+        if (loadingTimer) {
+          clearTimeout(loadingTimer);
+        }
+
+        setView("loading");
+
+        loadingTimer = setTimeout(function () {
+          const exact = FAQ_DATA[query];
+          if (exact) {
+            answerTitle.textContent = exact.title;
+            answerBody.textContent = exact.body;
+            answerSource.href = exact.sourceUrl;
+            answerUpdated.textContent = exact.updated;
+          } else {
+            answerTitle.textContent = "Scheme Fact Lookup";
+            answerBody.textContent = "Official public scheme pages list key parameters including Total Expense Ratio (TER), exit load schedule, minimum SIP amount, lock-in period (such as 3 years for ELSS), SEBI Riskometer level, and benchmark index. Verify the exact scheme plan (Direct vs. Regular) on the official AMC or Groww scheme page.";
+            answerSource.href = "https://groww.in/mutual-funds";
+            answerUpdated.textContent = "Last updated from sources: Dec 08, 2026";
+          }
+          setView("answer");
+        }, 450);
+      }
+
+      exampleCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          const question = card.getAttribute("data-example-question") || "";
+          input.value = question;
+          updateClearButton();
+          exampleCards.forEach(function (c) {
+            c.classList.remove("bg-groww-green-tint", "border-groww-green");
+          });
+          card.classList.add("bg-groww-green-tint", "border-groww-green");
+          runQuery(question);
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        runQuery(input.value);
+      });
+
+      input.addEventListener("input", updateClearButton);
+
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        updateClearButton();
+        exampleCards.forEach(function (c) {
+          c.classList.remove("bg-groww-green-tint", "border-groww-green");
+        });
+        setView("empty");
+        input.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>

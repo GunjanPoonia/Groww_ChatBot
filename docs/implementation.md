@@ -151,7 +151,7 @@ After the model replies, keep a single URL that was in the hits (or the configur
 
 ## 8. UI
 
-**Design source of truth:** Stitch project https://stitch.google.com/projects/5331069858171739031 (use this for UI layout/visual direction). The implemented UI must follow this design and the Groww-only color palette below.
+**Main UI source of truth:** `UI.zip` (reference export: `docs/ui_reference/mutual_fund_faq_assistant.html`). The deployed web UI implementation is `src/ui/web.html` (served by `api/index.py`) and must match this reference's layout/visual style. Stitch project https://stitch.google.com/projects/5331069858171739031 is a secondary design reference. The implemented UI must follow the Groww-only color palette below.
 
 ### Color palette (Groww only)
 - Primary green: `#00D09C` (primary actions, links, highlights, active states)
@@ -174,8 +174,8 @@ After the model replies, keep a single URL that was in the hits (or the configur
 - Footer disclaimer: `Answers are short extracts from official public pages with one source link. This assistant does not recommend buying, selling, or holding any scheme.`
 
 ### Entrypoints
+- Vercel/web deployment (main): `api/index.py` (FastAPI) serves `src/ui/web.html` at `/` and `POST /api/ask` backed by the same `answer()` logic and guardrails.
 - Local demo: `streamlit run src/ui/app.py` (calls `answer()` only; does not show chunks/scores; traces stay in `data/traces/`).
-- Vercel deployment: `api/index.py` (FastAPI) serves the web UI at `/` and `POST /api/ask` backed by the same `answer()` logic and guardrails.
 
 ---
 

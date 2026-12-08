@@ -44,7 +44,7 @@ flowchart LR
 | --- | --- | --- |
 | Language | Python | Native libraries for `sentence-transformers`, ChromaDB, and the Groq client. |
 | UI | One web page (local Streamlit demo + Vercel-served web UI) | Welcome line, three example questions, disclaimer, input, and answer. Enough for the prototype and a short demo. |
-| UI design source of truth | Stitch project https://stitch.google.com/projects/5331069858171739031 + Groww-only palette | Keeps the UI professional and consistent with Groww branding (primary `#00D09C`, hover `#00B386`, tint `#E5FAF5`, text `#44475B`/`#7C7E8C`, bg `#FFFFFF`/`#F6F7F9`, border `#EBEDF0`). |
+| UI design source of truth | `UI.zip` / `docs/ui_reference/mutual_fund_faq_assistant.html` (implemented as `src/ui/web.html`) + Stitch project https://stitch.google.com/projects/5331069858171739031 + Groww-only palette | Keeps the UI professional and consistent with Groww branding (primary `#00D09C`, hover `#00B386`, tint `#E5FAF5`, text `#44475B`/`#7C7E8C`, bg `#FFFFFF`/`#F6F7F9`, border `#EBEDF0`). |
 | Ingestion | Offline command, rerun when sources change | Question time never fetches pages, so citations stay inside the approved list. |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` | Required model. Same id is used for chunks and for the query. |
 | Vector store | ChromaDB on a local path | Required store. Persistence path comes from config. |
@@ -113,7 +113,7 @@ flowchart TB
 | PII gate | Block questions that contain personal identifiers before retrieval, the LLM call, or any trace write. |
 | Retriever | Embed the question, query ChromaDB, return the top chunks and their source URLs. |
 | Answer generator | Build the prompt from retrieved chunks only. Call Groq. Enforce one citation, the length cap, and the last-updated line. |
-| UI | Collect the question and render the answer, the single link, and the disclaimer. Visual/layout source of truth: https://stitch.google.com/projects/5331069858171739031 (Groww-only palette). |
+| UI | Collect the question and render the answer, the single link, and the disclaimer. Visual/layout source of truth: `UI.zip` / `docs/ui_reference/mutual_fund_faq_assistant.html` (deployed as `src/ui/web.html`), secondary Stitch ref https://stitch.google.com/projects/5331069858171739031 (Groww-only palette). |
 
 ## 4. Ingestion path
 
