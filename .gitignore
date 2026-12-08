@@ -6,9 +6,11 @@ data/raw/
 data/documents/
 data/chunks/
 data/embeddings/
-data/chroma/
 data/traces/
 data/load_log.json
-data/corpus_meta.json
+# keep prebuilt index + corpus metadata for deployment
+!data/chroma/
+!data/chroma/**
+!data/corpus_meta.json
 
 OpenCode.lnk
